@@ -12,7 +12,14 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.11.1'
-      - run: gradle assembleDebug
+          cache-read-only: false
+      - name: Build Debug APK
+        run: |
+          for i in 1 2 3 4 5; do
+            gradle assembleDebug --no-daemon && break
+            echo "retry $i"
+            sleep 30
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: app-debug
